@@ -10,3 +10,4 @@ In more detail, this example uses these features:
 * only:  Specifies that this CI pipeline will 'only' run when initiated via the the web GUI (CI / CD -> Pipelines -> Run Pipeline).
 * Specify the job control parameters, such as the batch scheduler environment variable settings and the tags which indicate which runner to use.  tags identify help to identify the platform and scheduler the runner corresponds to.
 * It shows how to run using two different platforms that share the same common base code - same code that is executed on/with two different platforms/runners.   Look for runner_platform1_shell and runner_platform2_batch to see what the platforms are.
+* It uses the allow_failure feature which allows jobs to fail without stopping the entire pipeline.  This may be useful when trying to run on multiple platforms where some jobs may fail on one platform, but you still want to see the results for the other platforms.
