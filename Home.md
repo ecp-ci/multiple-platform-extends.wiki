@@ -4,3 +4,9 @@ These common sections of code are accessed using the extends gitlab-ci keyword. 
 other jobs to continue even if one of the paths fails.   This example also uses the allow_failure command which allows jobs to fail without halting the other jobs.  On multiple platforms, one may want the jobs on other platforms to continue even if a job on another platform fails.
 
 This example is setup to run at ALCF.  To run elsewhere please change the tags and any variable settings to fit with your gitlab-ci environment.
+
+In more detail, this example uses these features:
+* Specify the stages for the CI pipeline: in this case there are two:  build and test
+* only:  Specifies that this CI pipeline will 'only' run when initiated via the the web GUI (CI / CD -> Pipelines -> Run Pipeline).
+* Specify the job control parameters, such as the batch scheduler environment variable settings and the tags which indicate which runner to use.  tags identify help to identify the platform and scheduler the runner corresponds to.
+* It shows how to run using two different platforms that share the same common base code - same code that is executed on two different platforms/runners. 
